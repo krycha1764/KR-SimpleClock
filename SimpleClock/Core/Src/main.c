@@ -151,6 +151,8 @@ int main(void)
 
 	LCD_Init(); // LCD init
 
+	DS3231_fixRTC();
+
 	//i2c_scan(&hi2c1, &huart2);
 
 	if (HAL_I2C_IsDeviceReady(&hi2c1, DS3231_ADDR, 5, 100)) { // check if RTC is ready
@@ -231,6 +233,7 @@ int main(void)
 		case 0: // show time mode
 			if(buttonsReady) buttonsReady = 0; // dummy process buttons
 			if(!timeChaged) break;
+			LCD_Cursor(0);
 			printTime(&curr_time);
 			break;
 		case 1: // set time mode
@@ -253,6 +256,7 @@ int main(void)
 			}
 			if(timeChaged) {
 				printSetTime((struct DS3231_time*)&set_time);
+				printSetCursor(mod_pos);
 			}
 			break;
 		case 2: // set alarm mode
@@ -274,6 +278,7 @@ int main(void)
 			}
 			if(timeChaged) {
 				printAlarmTime((struct DS3231_time*) &alarm_time);
+				printAlarmCursor(mod_pos);
 			}
 			break;
 		default: // wrong mode, shouldn't be possible

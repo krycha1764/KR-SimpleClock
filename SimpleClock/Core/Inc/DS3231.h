@@ -53,4 +53,6 @@ uint8_t DS3231_ReadRegister(I2C_HandleTypeDef *hi2c, uint8_t devAdress, uint8_t 
 void DS3231_ReadTime(I2C_HandleTypeDef *hi2c, uint8_t devAdress, struct DS3231_time* time);
 void DS3231_WriteTime(I2C_HandleTypeDef *hi2c, uint8_t devAdress, struct DS3231_time* time);
 
+void DS3231_fixRTC(void);
+
 #endif /* INC_DS3231_H_ */

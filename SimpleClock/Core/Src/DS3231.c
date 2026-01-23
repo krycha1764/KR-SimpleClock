@@ -59,3 +59,28 @@ void DS3231_WriteTime(I2C_HandleTypeDef *hi2c, uint8_t devAdress, struct DS3231_
 	rtc_buff[6] = dec2bcd(time->tm_year - 2000);
 	HAL_I2C_Mem_Write(hi2c, devAdress, DS3231_reg_seconds, 1, rtc_buff, 7, DS3231_I2C_TIMEOUT);
 }
+
+void DS3231_fixRTC(void) {
+
+	GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+	GPIO_InitStruct.Pin = GPIO_PIN_8 | GPIO_PIN_9;
+	GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
+	GPIO_InitStruct.Pull = GPIO_PULLUP;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+	HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+	for(uint8_t i = 0; i < 20; i++) {
+		HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_8);
+		HAL_Delay(1);
+	}
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, 1);
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9, 1);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_8 | GPIO_PIN_9;
+	GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
+	GPIO_InitStruct.Pull = GPIO_PULLUP;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+	GPIO_InitStruct.Alternate = GPIO_AF4_I2C1;
+	HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+}

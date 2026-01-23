@@ -100,3 +100,40 @@ uint8_t readButtons(void) {
 	if(!HAL_GPIO_ReadPin(B_BUTTON_GPIO_Port, B_BUTTON_Pin)) tmp |= 0b00010000;
 	return tmp;
 }
+
+void printSetCursor(int8_t pos) {
+	LCD_Cursor(1);
+	switch(pos) {
+	case 0:
+		LCD_Locate(9, 1);
+		break;
+	case 1:
+		LCD_Locate(4, 1);
+		break;
+	case 2:
+		LCD_Locate(1, 1);
+		break;
+	case 3:
+		LCD_Locate(4, 0);
+		break;
+	case 4:
+		LCD_Locate(1, 0);
+		break;
+	default:
+		break;
+	}
+}
+
+void printAlarmCursor(int8_t pos) {
+	LCD_Cursor(1);
+	switch(pos) {
+	case 0:
+		LCD_Locate(4, 0);
+		break;
+	case 1:
+		LCD_Locate(1, 0);
+		break;
+	default:
+		break;
+	}
+}
