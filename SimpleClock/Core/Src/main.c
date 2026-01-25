@@ -41,8 +41,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-//#define DS3231_ADDR 0b11010000
 #define DS3231_ADDR 0xD0 // RTC address
+
 #define DEBOUNCE_TIMER 100 // in ms
 /* USER CODE END PD */
 
@@ -60,7 +60,7 @@
 // 2 - set alarm
 uint8_t mode = 0; // mode of operation
 
-extern I2C_HandleTypeDef hi2c1;
+extern I2C_HandleTypeDef hi2c1; // peripherals handlers
 extern UART_HandleTypeDef huart2;
 
 char text[100]; // text buffer
@@ -151,7 +151,7 @@ int main(void)
 
 	LCD_Init(); // LCD init
 
-	DS3231_fixRTC();
+	DS3231_fixRTC(); // fix RTC desync
 
 	//i2c_scan(&hi2c1, &huart2);
 

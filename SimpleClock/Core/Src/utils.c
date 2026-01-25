@@ -7,7 +7,7 @@
 
 #include "utils.h"
 
-void printTime(struct DS3231_time* ptime) {
+void printTime(struct DS3231_time* ptime) { // print LCD in time mode
 	size_t size = 0;
 	char text[32];
 	UNUSED(size);
@@ -22,7 +22,7 @@ void printTime(struct DS3231_time* ptime) {
 	LCD_String(text);
 }
 
-void printSetTime(struct DS3231_time* ptime) {
+void printSetTime(struct DS3231_time* ptime) { // print LCD in set mode
 	size_t size = 0;
 	char text[32];
 	UNUSED(size);
@@ -36,7 +36,7 @@ void printSetTime(struct DS3231_time* ptime) {
 	LCD_String(text);
 }
 
-void printAlarmTime(struct DS3231_time* ptime) {
+void printAlarmTime(struct DS3231_time* ptime) { // print LCD in alarm mode
 	size_t size = 0;
 	char text[32];
 	UNUSED(size);
@@ -49,7 +49,7 @@ void printAlarmTime(struct DS3231_time* ptime) {
 	LCD_String(text);
 }
 
-void setTime(int8_t pos, struct DS3231_time* stime) {
+void setTime(int8_t pos, struct DS3231_time* stime) { // change time based on position
 	switch (pos) {
 	case 0:
 		stime->tm_year++;
@@ -76,7 +76,7 @@ void setTime(int8_t pos, struct DS3231_time* stime) {
 	}
 }
 
-void setTimeAlarm(int8_t pos, struct DS3231_time* stime) {
+void setTimeAlarm(int8_t pos, struct DS3231_time* stime) { // change time based on position
 	switch (pos) {
 	case 0:
 		stime->tm_min++;
@@ -91,7 +91,7 @@ void setTimeAlarm(int8_t pos, struct DS3231_time* stime) {
 	}
 }
 
-uint8_t readButtons(void) {
+uint8_t readButtons(void) { // read  input buttons
 	uint8_t tmp = 0;
 	if(!HAL_GPIO_ReadPin(S1_GPIO_Port, S1_Pin)) tmp |= 0b00000001;
 	if(!HAL_GPIO_ReadPin(S2_GPIO_Port, S2_Pin)) tmp |= 0b00000010;
@@ -101,7 +101,7 @@ uint8_t readButtons(void) {
 	return tmp;
 }
 
-void printSetCursor(int8_t pos) {
+void printSetCursor(int8_t pos) { // show LCD cursor
 	LCD_Cursor(1);
 	switch(pos) {
 	case 0:
@@ -124,7 +124,7 @@ void printSetCursor(int8_t pos) {
 	}
 }
 
-void printAlarmCursor(int8_t pos) {
+void printAlarmCursor(int8_t pos) { // show LCD cursor
 	LCD_Cursor(1);
 	switch(pos) {
 	case 0:
